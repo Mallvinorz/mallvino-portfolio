@@ -1,11 +1,60 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import { Image } from "astro:assets";
+import avatar from "../assets/profile-image.png";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ExperienceItem from "../components/ExperienceItem.astro";
+import { experience, profile, skills } from "../data/profile";
+import { technologyLogos } from "../data/technology";
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<BaseLayout
+	title="Mallvino | Android & Web Developer"
+	description="Profile of Mallvino Rezza Amalleo, an Android and web developer building mobile and web applications."
+>
+	<section class="hero container">
+		<div class="hero-content">
+			<Image class="profile-avatar" src={avatar} alt="Portrait of Mallvino Rezza Amalleo" width={320} height={320} />
+			<div class="hero-copy">
+				<p class="hero-greeting">Hi, I’m</p>
+				<h1>MALLVINO</h1>
+				<p class="hero-role">{profile.role}</p>
+			</div>
+		</div>
+		<div class="hero-actions">
+			<a class="button button-primary" href="/contact">Contact Me</a>
+			<a class="button button-outline" href={profile.cvPath} download>Download CV</a>
+		</div>
+	</section>
+
+	<section class="about-section container section-block" aria-labelledby="about-title">
+		<h2 id="about-title" class="section-title">About</h2>
+		<p>{profile.about}</p>
+	</section>
+
+	<section class="skills-section container section-block" aria-labelledby="skills-title">
+		<h2 id="skills-title" class="section-title">Skills</h2>
+		<div class="skills-grid">
+			{skills.map((skill) => (
+				<article class="skill-card">
+					<h3>{skill.title}</h3>
+					<p>{skill.description}</p>
+					<ul class="skill-tags" aria-label={`${skill.title} technologies`}>
+						{skill.items.map((item) => (
+							<li class="skill-tag">
+								<img src={technologyLogos[item].src} alt="" width="42" height="42" loading="lazy" />
+								<span>{item}</span>
+							</li>
+						))}
+					</ul>
+				</article>
+			))}
+		</div>
+	</section>
+
+	<section class="experience-section container section-block" aria-labelledby="experience-title">
+		<h2 id="experience-title" class="section-title">Experience</h2>
+		<div class="experience-list">
+			{experience.map((item, index) => <ExperienceItem item={item} index={index} />)}
+		</div>
+	</section>
+</BaseLayout>

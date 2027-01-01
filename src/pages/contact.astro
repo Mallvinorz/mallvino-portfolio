@@ -1,0 +1,32 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ContactForm from "../components/ContactForm.astro";
+import { profile } from "../data/profile";
+import { technologyLogos } from "../data/technology";
+
+const socialLinks = [
+	{ label: "GitHub", href: profile.github, icon: technologyLogos.GitHub },
+	{ label: "LinkedIn", href: profile.linkedin, icon: technologyLogos.LinkedIn },
+	{ label: "GitLab", href: profile.gitlab, icon: technologyLogos.GitLab },
+];
+---
+
+<BaseLayout
+	title="Contact | Mallvino"
+	description="Get in touch with Mallvino for freelance projects and full-time roles."
+>
+	<section class="contact-page container">
+		<div class="contact-heading">
+			<h1>Get in Touch</h1>
+			<p>Open for freelance projects and full-time roles. Feel free to reach out, I’ll reply within 24 hours.</p>
+		</div>
+		<ContactForm />
+		<div class="contact-socials" aria-label="Social profiles">
+			{socialLinks.map((item) => (
+				<a href={item.href} target="_blank" rel="noreferrer" aria-label={`${item.label} (opens in new tab)`}>
+					<img src={item.icon.src} alt="" width="42" height="42" />
+				</a>
+			))}
+		</div>
+	</section>
+</BaseLayout>

@@ -1,0 +1,40 @@
+---
+import type { experience } from "../data/profile";
+import { technologyLogos } from "../data/technology";
+
+interface Props {
+	item: (typeof experience)[number];
+	index: number;
+}
+const { item, index } = Astro.props;
+---
+
+<details class="experience-item" open={index === 0}>
+	<summary>
+		<div class="experience-heading">
+			<div>
+				<h3>{item.position}</h3>
+				<p class="experience-company">{item.company}</p>
+				<p class="experience-period">{item.period}</p>
+			</div>
+			<span class="employment-type">{item.type}</span>
+		</div>
+	</summary>
+	<div class="experience-details">
+		{item.details.length > 0 && (
+			<ul>
+				{item.details.map((detail) => <li>{detail}</li>)}
+			</ul>
+		)}
+		{item.tech.length > 0 && (
+			<div class="tech-list" aria-label="Technologies">
+				{item.tech.map((tech) => (
+					<span class="tech-chip">
+						{tech in technologyLogos && <img src={technologyLogos[tech as keyof typeof technologyLogos].src} alt="" width="24" height="24" loading="lazy" />}
+						{tech}
+					</span>
+				))}
+			</div>
+		)}
+	</div>
+</details>

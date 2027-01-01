@@ -1,0 +1,14 @@
+---
+interface Props {
+	pageTitle: string;
+}
+const { pageTitle } = Astro.props;
+---
+
+<section class="coming-soon container section-block">
+	<div class="coming-soon-mark" aria-hidden="true">✦</div>
+	<p class="eyebrow">Mallvino.com</p>
+	<h1>{pageTitle}</h1>
+		<p>This feature is currently in development. Stay tuned!</p>
+		<a class="button button-primary" href="/">Back to Profile</a>
+</section>

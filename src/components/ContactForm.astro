@@ -1,0 +1,24 @@
+---
+import { profile } from "../data/profile";
+---
+
+<form class="contact-form" action="#" method="post" aria-describedby="form-status">
+	<div class="form-field">
+		<label for="name">Name</label>
+		<input id="name" name="name" type="text" placeholder="Your Name" autocomplete="name" maxlength="100" required />
+	</div>
+	<div class="form-field">
+		<label for="email">Email</label>
+		<input id="email" name="email" type="email" placeholder="your@email.com" autocomplete="email" required />
+	</div>
+	<div class="form-field">
+		<label for="message">Message</label>
+		<textarea id="message" name="message" placeholder="What's on your mind?" minlength="10" maxlength="2000" required></textarea>
+		<p class="field-hint">10–2000 characters</p>
+	</div>
+	<button class="button button-primary send-button" type="submit" disabled aria-describedby="form-status">Send Message</button>
+	<p id="form-status" class="form-status" role="status">
+		Message delivery is not enabled yet.
+	</p>
+	{profile.email && <p class="form-status">You can also email <a href={`mailto:${profile.email}`}>{profile.email}</a>.</p>}
+</form>

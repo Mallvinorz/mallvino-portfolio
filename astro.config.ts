@@ -5,7 +5,8 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
-    vite: {
+	site: "https://mallvino.com",
+	vite: {
         plugins: [tailwindcss()],
         resolve: {
             alias: {

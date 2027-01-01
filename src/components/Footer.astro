@@ -1,0 +1,42 @@
+---
+import { navigation, profile } from "../data/profile";
+import { technologyLogos } from "../data/technology";
+---
+
+<footer class="site-footer">
+	<div class="container footer-main">
+		<div class="footer-intro">
+			<a class="footer-name" href="/">{profile.name}</a>
+			<p class="footer-role">{profile.role}</p>
+			<p class="footer-description">{profile.footerDescription}</p>
+		</div>
+		<div class="footer-links">
+			<div>
+				<h2>Navigation</h2>
+				<nav aria-label="Footer navigation">
+					{navigation.map((item) => <a href={item.href}>{item.label}</a>)}
+				</nav>
+			</div>
+			<div>
+				<h2>Connect</h2>
+				<ul class="connect-list">
+					<li>◎ <span>Indonesia</span></li>
+					<li>
+						<a href={profile.github} target="_blank" rel="noreferrer"><img class="social-icon" src={technologyLogos.GitHub.src} alt="" width="20" height="20" /><span>Mallvinorz (GitHub)</span></a>
+					</li>
+					{profile.linkedin && <li><a href={profile.linkedin} target="_blank" rel="noreferrer"><img class="social-icon" src={technologyLogos.LinkedIn.src} alt="" width="20" height="20" /><span>LinkedIn</span></a></li>}
+					{profile.gitlab && <li><a href={profile.gitlab} target="_blank" rel="noreferrer"><img class="social-icon" src={technologyLogos.GitLab.src} alt="" width="20" height="20" /><span>GitLab</span></a></li>}
+				</ul>
+			</div>
+		</div>
+	</div>
+	<div class="container footer-bottom">
+		<p>© {new Date().getFullYear()} Mallvino. All rights reserved.</p>
+		<div class="built-with" aria-label="Built with Astro, TypeScript, and Tailwind CSS">
+			<span>Built with</span>
+			<span class="built-with-item"><img src={technologyLogos.Astro.src} alt="" width="20" height="20" loading="lazy" /> Astro</span>
+			<span class="built-with-item"><img src={technologyLogos.TypeScript.src} alt="" width="20" height="20" loading="lazy" /> TypeScript</span>
+			<span class="built-with-item"><span class="tailwind-mark" aria-hidden="true">≈</span> Tailwind CSS</span>
+		</div>
+	</div>
+</footer>
